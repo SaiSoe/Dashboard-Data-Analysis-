@@ -1,0 +1,86 @@
+-Copy and paste to keep original file
+-Build Dimension and Fact folder
+-Get Calendar info Table
+-Get Excel data in Fact folder and try to open from BI
+	-Open Power Query and add custom column 
+	-name it Read Content and write ( =Excel.WorkBook([Content]) ) to read the file from fact table
+		-also change naming in the steps from Applied Steps
+		-remove the unnecessary columns from the file
+		-remove Prefix in naming the column 
+		-press "use first row as header" in HOME tab
+		-since excel files are added and combine, the header line is required to be removed, to do that
+			click filter and unclick that line
+		( file combination is important and even asked in interview
+-Close and Apply
+-Change date style to dd/mm/yy
+
+-Build Dimension Table
+(Customer , Employee, Shipper, Product, Category, Receiver, Supplier)
+-Build Customer Table => choose id, name (any which belongs to Customer Content)
+-Build other tables as well , give the table name too
+
+-Data Checking Error
+	-Create new table , drag customer_name and ship_name , export to excel ,
+	-in excel , use if function =if(A2,B2,"True","False") , and for False , use filter and select False to see and check and repair if necessary
+
+-Exporting Dimension Tables as New excel file , build output folder 
+-To make new files to be shown in right column , export to csv and use table format and change table name in Table Design tab then change to excel file
+-then upload to powerbi to be shown as new separated file in right column under DATA file
+-In data relation , make Fact Table "many" and Dimension "one" as always , remove Auto detection in Option setting
+
+-Go to Table tool and start making new Measure
+-Create new Measure table and then create new Mesure column 
+-Make Sale quantity measure which is the sum of all quantity
+
+( why making dimension instead of comparing and analyzing with Fact table ? Fact table contain a lot of replicate and messy , Dimension is made of unreplicated data)
+
+-Remove unnecessary columns in Fact table
+-remove columns in Fact table that are the same as column from dimension Tables
+
+-Use Matrix table , can use two column in Row column only
+
+-For Receiver Table , use shipper name and customer name 
+	-need to compare with Fact table and Receiver table and Customer Table with count , Compare with 3 to see which one of them has error
+	-remove the error with filter by unboxing
+	-can do that is powerquesry but if possible , do it in excel (Dimension Folder)
+	-delete the unwanted line
+
+-connect shipper name and customer name (one to one)
+
+-import data from ERP folder
+-recorrect incorrect customer name from dimension folder with name for ERP folder
+-one to one ko bl chain mrr tone ll so yin ho bat nl d bat data tite sitt kyi tae r chain mrr tone tl
+
+
+
+
+
+- original reading file gyi ko htet htae chin yin 
+	-move the desire file to that folder
+	-click refresh tab from HOME tab
+
+
+
+- add amount column in powerquery
+- make sale vol in new measuer
+	- SUM of amount = sale volume
+- make employee , product count in new measuere
+
+
+
+
+-Adding external BI FILE 
+-go to get data 
+	-go to Blank query 
+	-advance editor and paste all data that u copy
+-add the Calender table 
+-go and sort Month Num
+
+
+-search sales kpi and enter www.saleforce.com to see which API companies usually use and get the formula
+
+
+
+- For employee , to make the name firstname and lastname together , go to powerquery and edit
+	- [first_name] & " "  & [last_name]
+	- change data format
